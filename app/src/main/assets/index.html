@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نجدة | NAJDA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101820;color:white;padding:20px}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:42px;font-weight:bold;color:#ffb000}
+h1{margin:8px 0}
+p{color:#cbd5df;line-height:1.7}
+.card{background:#1c2b38;padding:18px;border-radius:15px;margin:15px 0}
+label{display:block;margin:12px 0 7px}
+input,select,button{width:100%;padding:14px;border:0;border-radius:9px;font-size:16px;margin-bottom:12px}
+button{background:#ffb000;color:#101820;font-weight:bold;cursor:pointer}
+.result{display:none;background:#263b49;padding:15px;border-radius:10px;line-height:1.8}
+footer{text-align:center;color:#8d9ba7;margin-top:25px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🚗 نجدة</div>
+<h1>NAJDA</h1>
+<p>مساعدك الذكي على الطريق<br>نحن معك عند حدوث عطل في سيارتك</p>
+</header>
+
+<div class="card">
+<h3>🔧 تشخيص العطل</h3>
+
+<label>ماركة السيارة</label>
+<input id="brand" placeholder="مثال: Renault">
+
+<label>طراز السيارة</label>
+<input id="model" placeholder="مثال: Clio 4">
+
+<label>نوع المحرك</label>
+<input id="engine" placeholder="مثال: 1.5 dCi">
+
+<label>ما المشكلة التي تواجهك؟</label>
+<select id="problem">
+<option value="">اختر نوع العطل</option>
+<option value="start">المحرك لا يشتغل</option>
+<option value="heat">ارتفاع حرارة المحرك</option>
+<option value="battery">مشكلة البطارية</option>
+<option value="wheel">مشكلة العجلات</option>
+<option value="sound">صوت أو اهتزاز غير طبيعي</option>
+<option value="brake">مشكلة الفرامل</option>
+</select>
+
+<button onclick="diagnose()">تشخيص المشكلة</button>
+<div class="result" id="result"></div>
+</div>
+
+<div class="card">
+<h3>🆘 السلامة أولاً</h3>
+<p>إذا تعطلت سيارتك، حاول التوقف في مكان آمن، وشغّل أضواء التحذير. لا تقف وسط الطريق، ولا تلمس الأجزاء الساخنة أو الكهربائية.</p>
+</div>
+
+<footer>NAJDA © 2026 - مساعد الطريق</footer>
+
+<script>
+function diagnose(){
+const brand=document.getElementById("brand").value;
+const model=document.getElementById("model").value;
+const engine=document.getElementById("engine").value;
+const problem=document.getElementById("problem").value;
+const result=document.getElementById("result");
+
+if(!problem){
+alert("يرجى اختيار نوع العطل");
+return;
+}
+
+const advice={
+start:"تحقق من أضواء لوحة القيادة وأقطاب البطارية. إذا سمعت طقطقة ولم يشتغل المحرك فقد تكون البطارية ضعيفة أو هناك خلل في نظام التشغيل.",
+heat:"توقف في مكان آمن وأطفئ المحرك. لا تفتح غطاء خزان سائل التبريد والمحرك ساخن. اطلب المساعدة إذا استمرت الحرارة.",
+battery:"افحص أقطاب البطارية بصرياً. تجنب توصيل الأسلاك عشوائياً، واطلب المساعدة إذا لم تكن متأكداً.",
+wheel:"خفف السرعة وتوقف في مكان آمن. لا تواصل القيادة بإطار مثقوب أو متضرر.",
+sound:"توقف إذا كان الصوت قوياً أو جديداً أو مصحوباً باهتزاز. لا تواصل القيادة قبل فحص السيارة.",
+brake:"توقف بأمان ولا تواصل القيادة إذا أصبحت الفرامل ضعيفة أو غير طبيعية. اطلب المساعدة."
+};
+
+result.style.display="block";
+result.innerHTML="<h3>نتيجة الفحص الأولي</h3>"+
+"<p>السيارة: "+escapeText(brand)+" "+escapeText(model)+"</p>"+
+"<p>المحرك: "+escapeText(engine)+"</p>"+
+"<p>"+advice[problem]+"</p>"+
+"<p><strong>تنبيه:</strong> هذه إرشادات أولية وليست تشخيصاً ميكانيكياً مؤكداً.</p>";
+}
+
+function escapeText(value){
+return value.replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+</script>
+</body>
+</html>
