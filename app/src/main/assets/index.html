@@ -2,99 +2,91 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1722">
 <title>نجدة | NAJDA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101820;color:white;padding:20px}
-header{text-align:center;padding:25px 10px}
-.logo{font-size:42px;font-weight:bold;color:#ffb000}
-h1{margin:8px 0}
-p{color:#cbd5df;line-height:1.7}
-.card{background:#1c2b38;padding:18px;border-radius:15px;margin:15px 0}
-label{display:block;margin:12px 0 7px}
-input,select,button{width:100%;padding:14px;border:0;border-radius:9px;font-size:16px;margin-bottom:12px}
-button{background:#ffb000;color:#101820;font-weight:bold;cursor:pointer}
-.result{display:none;background:#263b49;padding:15px;border-radius:10px;line-height:1.8}
-footer{text-align:center;color:#8d9ba7;margin-top:25px;font-size:13px}
+:root{--bg:#0b1722;--panel:#142637;--panel2:#1b3448;--gold:#ffb52e;--muted:#a9bac8;--green:#35c98a;--red:#ff6262;--line:#294356}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f8fa;font-family:Arial,Tahoma,sans-serif;padding:0 0 82px}button,input,select,textarea{font:inherit}header{padding:24px 18px 20px;background:linear-gradient(145deg,#17354a,#0b1722);border-bottom:1px solid var(--line)}.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:28px;font-weight:900;color:var(--gold)}.tag{font-size:12px;color:var(--muted)}.hero{margin-top:17px;font-size:21px;font-weight:bold;line-height:1.5}.hero small{display:block;font-size:13px;color:var(--muted);font-weight:normal}.wrap{padding:14px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:17px;margin:12px 0;box-shadow:0 7px 20px #0002}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:center;min-height:88px;color:white}.tile b{display:block;margin-top:8px;font-size:14px}.tile span{font-size:23px}label{display:block;margin:12px 0 6px;font-size:13px;color:#dce5ec}input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0d1d2a;color:white;outline:none}textarea{min-height:85px;resize:vertical}.btn{border:0;border-radius:11px;padding:13px 16px;background:var(--gold);color:#172330;font-weight:bold;width:100%;margin-top:10px}.btn.secondary{background:#28465c;color:#fff}.btn.danger{background:#9e343b;color:white}.btn.green{background:#16865d;color:white}.result{display:none;margin-top:14px;background:#0d1e2b;border:1px solid var(--line);border-radius:13px;padding:14px;line-height:1.8}.notice{border-right:4px solid var(--gold);background:#332a16;padding:12px;border-radius:9px;font-size:13px;line-height:1.7}.safe{border-right:4px solid var(--green);background:#123126;padding:12px;border-radius:9px;font-size:13px;line-height:1.7}.dangerbox{border-right:4px solid var(--red);background:#381e25;padding:12px;border-radius:9px;font-size:13px;line-height:1.7}.nav{position:fixed;bottom:0;left:0;right:0;background:#101f2d;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;border:0;color:var(--muted);font-size:11px;padding:5px 1px}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--gold)}.row{display:flex;gap:8px}.row>*{flex:1}.item{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.6}.item:last-child{border:0}.pill{display:inline-block;border-radius:30px;background:#29475d;color:#dbe9f3;padding:4px 9px;font-size:11px}.small{font-size:12px;color:var(--muted)}.warning{color:#ffd37b}.empty{text-align:center;color:var(--muted);padding:15px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">🚗 نجدة</div>
-<h1>NAJDA</h1>
-<p>مساعدك الذكي على الطريق<br>نحن معك عند حدوث عطل في سيارتك</p>
-</header>
-
-<div class="card">
-<h3>🔧 تشخيص العطل</h3>
-
-<label>ماركة السيارة</label>
-<input id="brand" placeholder="مثال: Renault">
-
-<label>طراز السيارة</label>
-<input id="model" placeholder="مثال: Clio 4">
-
-<label>نوع المحرك</label>
-<input id="engine" placeholder="مثال: 1.5 dCi">
-
-<label>ما المشكلة التي تواجهك؟</label>
-<select id="problem">
-<option value="">اختر نوع العطل</option>
-<option value="start">المحرك لا يشتغل</option>
-<option value="heat">ارتفاع حرارة المحرك</option>
-<option value="battery">مشكلة البطارية</option>
-<option value="wheel">مشكلة العجلات</option>
-<option value="sound">صوت أو اهتزاز غير طبيعي</option>
-<option value="brake">مشكلة الفرامل</option>
-</select>
-
-<button onclick="diagnose()">تشخيص المشكلة</button>
-<div class="result" id="result"></div>
+<header><div class="top"><div class="brand">🚗 نجدة NAJDA</div><div class="tag">مساعدك على الطريق</div></div><div class="hero">عندما تتوقف سيارتك…<br>نجدة معك خطوة بخطوة.<small>إرشادات أولية • سلامة • سجل الصيانة • مساعدة الطوارئ</small></div></header>
+<main class="wrap">
+<section id="home" class="page active">
+<div class="card"><h2>مرحباً بك في نجدة</h2><p class="muted">اختر الخدمة التي تحتاجها. يمكنك استعمال أدوات التشخيص والسجل دون اتصال بالإنترنت.</p><div class="grid">
+<button class="tile" onclick="showPage('diagnose')"><span>🔧</span><b>تشخيص عطل</b></button>
+<button class="tile" onclick="showPage('emergency')"><span>🆘</span><b>حالة طارئة</b></button>
+<button class="tile" onclick="showPage('lights')"><span>🚨</span><b>أضواء التحذير</b></button>
+<button class="tile" onclick="showPage('vehicle')"><span>🚘</span><b>سيارتي</b></button>
+</div></div>
+<div class="card"><h3>⚠️ السلامة أولاً</h3><div class="safe">شغّل أضواء الخطر، ابتعد عن حركة المرور، ارتدِ سترة عاكسة إن وجدت، وضع مثلث التحذير في مكان آمن وفق قوانين بلدك.</div><p class="muted">إذا وُجد دخان أو حريق أو إصابة أو خطر مباشر، ابتعد عن السيارة واتصل بخدمات الطوارئ المحلية.</p></div>
+<div class="card"><h3>آخر نشاط</h3><div id="homeStats" class="muted">لا توجد سجلات بعد.</div></div>
+</section>
+<section id="diagnose" class="page">
+<div class="card"><h2>🔧 التشخيص الأولي</h2><p class="muted">اختر العرض الأقرب لما تلاحظه. لا تفك أي جزء ولا تلمس أجزاء ساخنة أو متحركة.</p>
+<label>نوع العطل</label><select id="problem"><option value="">اختر المشكلة</option><option value="start">المحرك لا يشتغل</option><option value="heat">ارتفاع حرارة المحرك</option><option value="battery">ضعف البطارية أو انطفاء الكهرباء</option><option value="brake">خلل في الفرامل</option><option value="tire">ثقب أو انفجار إطار</option><option value="noise">صوت أو طقطقة غير طبيعية</option><option value="smoke">دخان من السيارة</option><option value="oil">لمبة ضغط الزيت</option><option value="power">ضعف عزم المحرك</option><option value="vibration">اهتزاز السيارة</option><option value="leak">تسرب سائل</option><option value="clutch">مشكلة القابض أو تبديل السرعات</option></select>
+<label>ماركة السيارة</label><input id="brand" placeholder="مثال: Renault">
+<label>الطراز</label><input id="model" placeholder="مثال: Clio 4">
+<label>المحرك</label><input id="engine" placeholder="مثال: 1.5 dCi">
+<label>متى تظهر المشكلة؟</label><select id="when"><option>طوال الوقت</option><option>عند تشغيل المحرك</option><option>أثناء السير</option><option>عند التوقف</option><option>عند الضغط على الفرامل</option><option>عند التسارع</option></select>
+<button class="btn" onclick="diagnose()">اعرض الإرشادات</button><div id="diagnosis" class="result"></div>
 </div>
-
-<div class="card">
-<h3>🆘 السلامة أولاً</h3>
-<p>إذا تعطلت سيارتك، حاول التوقف في مكان آمن، وشغّل أضواء التحذير. لا تقف وسط الطريق، ولا تلمس الأجزاء الساخنة أو الكهربائية.</p>
-</div>
-
-<footer>NAJDA © 2026 - مساعد الطريق</footer>
-
+<div class="notice">هذا فحص إرشادي أولي وليس تشخيصاً مؤكداً، ولا يعوّض فحص ميكانيكي مختص أو جهاز التشخيص.</div>
+</section>
+<section id="emergency" class="page">
+<div class="card"><h2>🆘 المساعدة في الحالات الطارئة</h2><p class="muted">اختر الحالة لعرض التصرف الأكثر أماناً.</p><label>الحالة</label><select id="emType"><option value="">اختر الحالة</option><option value="breakdown">تعطل على الطريق</option><option value="accident">حادث مرور</option><option value="fire">دخان أو حريق</option><option value="brakes">تعطل الفرامل</option><option value="tyre">انفجار إطار أثناء السير</option><option value="water">مياه أو فيضان على الطريق</option></select><button class="btn" onclick="emergencyAdvice()">اعرض خطوات السلامة</button><div id="emResult" class="result"></div></div>
+<div class="card"><h3>اتصال سريع</h3><p class="muted">أدخل رقم شخص تثق به أو رقم المساعدة الذي تعرفه في منطقتك.</p><input id="contact" type="tel" placeholder="رقم الهاتف"><button class="btn green" onclick="callContact()">اتصال</button><button class="btn secondary" onclick="shareLocation()">مشاركة موقعي عبر تطبيق الخرائط</button><p class="small">يتطلب تحديد الموقع تفعيل GPS ومنح التطبيق الإذن عند الطلب. لا يتم إرسال موقعك تلقائياً.</p></div>
+</section>
+<section id="lights" class="page">
+<div class="card"><h2>🚨 دليل أضواء لوحة القيادة</h2><p class="muted">اختر الضوء الذي ظهر لك. قد يختلف الشكل حسب السيارة.</p><div id="lightList"></div></div>
+</section>
+<section id="vehicle" class="page">
+<div class="card"><h2>🚘 ملف سيارتي</h2><p class="muted">تُحفظ البيانات على هذا الجهاز فقط.</p><label>الماركة</label><input id="vBrand" placeholder="الماركة"><label>الطراز</label><input id="vModel" placeholder="الطراز"><label>سنة الصنع</label><input id="vYear" type="number" placeholder="السنة"><label>المحرك</label><input id="vEngine" placeholder="سعة ونوع المحرك"><label>رقم اللوحة (اختياري)</label><input id="vPlate" placeholder="اختياري"><button class="btn" onclick="saveVehicle()">حفظ بيانات السيارة</button><div id="vehicleSaved" class="result"></div></div>
+<div class="card"><h3>🧰 سجل الصيانة</h3><label>نوع الصيانة أو الإصلاح</label><input id="maintTitle" placeholder="مثال: تغيير الزيت"><label>التاريخ</label><input id="maintDate" type="date"><label>ملاحظات</label><textarea id="maintNote" placeholder="تفاصيل إضافية أو الكيلومترات"></textarea><button class="btn" onclick="addMaintenance()">إضافة إلى السجل</button><div id="maintenanceList"></div></div>
+<div class="card"><h3>الخصوصية والبيانات</h3><p class="muted">بيانات السيارة والسجل محفوظة محلياً على جهازك.</p><button class="btn secondary" onclick="exportData()">تصدير نسخة من بياناتي</button><button class="btn danger" onclick="clearData()">حذف جميع البيانات المحلية</button></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
+<button data-page="diagnose" onclick="showPage('diagnose')"><span>🔧</span>التشخيص</button>
+<button data-page="emergency" onclick="showPage('emergency')"><span>🆘</span>الطوارئ</button>
+<button data-page="lights" onclick="showPage('lights')"><span>🚨</span>التحذيرات</button>
+<button data-page="vehicle" onclick="showPage('vehicle')"><span>🚘</span>سيارتي</button>
+</nav>
 <script>
-function diagnose(){
-const brand=document.getElementById("brand").value;
-const model=document.getElementById("model").value;
-const engine=document.getElementById("engine").value;
-const problem=document.getElementById("problem").value;
-const result=document.getElementById("result");
-
-if(!problem){
-alert("يرجى اختيار نوع العطل");
-return;
-}
-
 const advice={
-start:"تحقق من أضواء لوحة القيادة وأقطاب البطارية. إذا سمعت طقطقة ولم يشتغل المحرك فقد تكون البطارية ضعيفة أو هناك خلل في نظام التشغيل.",
-heat:"توقف في مكان آمن وأطفئ المحرك. لا تفتح غطاء خزان سائل التبريد والمحرك ساخن. اطلب المساعدة إذا استمرت الحرارة.",
-battery:"افحص أقطاب البطارية بصرياً. تجنب توصيل الأسلاك عشوائياً، واطلب المساعدة إذا لم تكن متأكداً.",
-wheel:"خفف السرعة وتوقف في مكان آمن. لا تواصل القيادة بإطار مثقوب أو متضرر.",
-sound:"توقف إذا كان الصوت قوياً أو جديداً أو مصحوباً باهتزاز. لا تواصل القيادة قبل فحص السيارة.",
-brake:"توقف بأمان ولا تواصل القيادة إذا أصبحت الفرامل ضعيفة أو غير طبيعية. اطلب المساعدة."
+start:{title:"المحرك لا يشتغل",level:"افحص بأمان",text:"إذا كانت الأضواء ضعيفة أو تسمع نقرات متكررة فقد تكون البطارية ضعيفة أو توصيلاتها متآكلة. إذا كانت الأضواء طبيعية ولا يدور المحرك فقد يكون الخلل في بادئ الحركة أو دائرة التشغيل أو الوقود.",steps:["تأكد أن ناقل الحركة في وضع P أو N للسيارات الأوتوماتيكية أو الحياد لليدوية.","لاحظ هل أضواء لوحة القيادة ضعيفة أم طبيعية.","لا تكرر تشغيل المحرك لفترات طويلة ولا توصل كابلات عشوائياً."]},
+heat:{title:"ارتفاع حرارة المحرك",level:"توقف فوراً",text:"قد يكون السبب نقص سائل التبريد أو خللاً في المروحة أو الثرموستات أو تسرباً. مواصلة السير قد تسبب تلفاً كبيراً للمحرك.",steps:["توقف في مكان آمن وأطفئ المحرك.","لا تفتح غطاء الردياتير أو خزان التبريد والمحرك ساخن.","انتظر حتى يبرد تماماً واطلب المساعدة إذا استمرت الحرارة أو ظهر تسرب."]},
+battery:{title:"مشكلة كهرباء أو بطارية",level:"افحص بحذر",text:"قد تكون البطارية ضعيفة أو أقطابها غير محكمة أو يوجد خلل في نظام الشحن.",steps:["أطفئ الأجهزة الكهربائية غير الضرورية.","افحص بصرياً وجود تآكل أو ارتخاء دون لمس أسلاك مكشوفة.","إذا ظهرت لمبة البطارية أثناء السير فتوجه إلى مكان آمن واطلب فحص نظام الشحن."]},
+brake:{title:"خلل في الفرامل",level:"خطر — لا تواصل السير",text:"ضعف الفرامل أو تغير دواسة الفرامل قد يدل على خلل خطير في نظام الكبح.",steps:["خفف السرعة تدريجياً وتوقف في مكان آمن.","لا تواصل القيادة حتى لو عادت الفرامل للعمل مؤقتاً.","اطلب سحب السيارة إلى ورشة مختصة."]},
+tire:{title:"مشكلة في الإطار",level:"توقف بأمان",text:"الإطار المتضرر قد يفقد السيطرة على السيارة، خصوصاً عند السرعة.",steps:["أمسك المقود بثبات وتجنب الفرملة المفاجئة.","خفف السرعة تدريجياً وتوقف بعيداً عن حركة المرور.","لا تبدل الإطار بجانب طريق سريع أو في مكان غير آمن."]},
+noise:{title:"صوت أو طقطقة غير طبيعية",level:"يلزم فحص",text:"قد يصدر الصوت من المحرك أو السيور أو العجلات أو نظام التعليق أو ناقل الحركة. مكان الصوت وتوقيته مهمان.",steps:["لاحظ هل يتغير الصوت مع سرعة المحرك أو سرعة السيارة.","توقف فوراً إذا كان الصوت معدنياً قوياً أو صاحبه اهتزاز أو لمبة تحذير.","لا تضع يدك قرب السيور أو المروحة والمحرك يعمل."]},
+smoke:{title:"دخان من السيارة",level:"خطر محتمل",text:"قد يشير الدخان إلى تسرب زيت أو سائل على أجزاء ساخنة أو تماس كهربائي أو حريق.",steps:["توقف وأطفئ المحرك في مكان آمن.","إذا كان هناك لهب أو دخان كثيف، ابتعد عن السيارة ولا تفتح غطاء المحرك.","اطلب خدمات الطوارئ المحلية والمساعدة المختصة."]},
+oil:{title:"لمبة ضغط الزيت",level:"توقف فوراً",text:"انخفاض ضغط الزيت قد يؤدي إلى تلف سريع للمحرك.",steps:["أوقف السيارة بأمان وأطفئ المحرك فوراً.","لا تواصل السير لمحاولة الوصول إلى الورشة.","اطلب فحص مستوى الزيت والتسرب وضغط الزيت بواسطة مختص."]},
+power:{title:"ضعف عزم المحرك",level:"راقب التحذيرات",text:"قد يرتبط بفلتر الهواء أو الوقود أو حساس أو نظام الشحن أو خلل في المحرك.",steps:["تجنب التسارع القوي والحمولة الزائدة.","تحقق من ظهور لمبة تحذير أو ارتفاع حرارة.","إذا كان الضعف شديداً أو صاحبه دخان أو أصوات، توقف واطلب الفحص."]},
+vibration:{title:"اهتزاز السيارة",level:"يلزم فحص",text:"قد يكون السبب إطاراً أو عجلة غير متوازنة أو جزءاً من نظام التعليق أو المحرك.",steps:["خفف السرعة وتجنب الطرق السريعة.","إذا كان الاهتزاز شديداً أو ظهر فجأة فتوقف بأمان.","اطلب فحص الإطارات والعجلات والتعليق."]},
+leak:{title:"تسرب سائل",level:"لا تلمس السائل",text:"قد يكون السائل ماء تكثيف المكيف أو زيتاً أو سائلاً للتبريد أو الفرامل. لا يمكن تحديده باللون وحده.",steps:["أوقف السيارة إذا كان التسرب كبيراً أو قرب العجلات أو تحت المحرك.","لا تلمس سائلاً مجهولاً ولا تتذوقه.","إذا اشتبهت في سائل الفرامل أو التبريد فلا تواصل السير."]},
+clutch:{title:"القابض أو تبديل السرعات",level:"يلزم فحص",text:"قد يكون السبب في القابض أو وصلة التعشيق أو ناقل الحركة.",steps:["لا تجبر عصا السرعات على الدخول.","توقف إذا تعذر التحكم بالسيارة أو ظهرت رائحة احتراق.","اطلب فحصاً مختصاً ولا تواصل السير عند وجود خطر."]}
 };
-
-result.style.display="block";
-result.innerHTML="<h3>نتيجة الفحص الأولي</h3>"+
-"<p>السيارة: "+escapeText(brand)+" "+escapeText(model)+"</p>"+
-"<p>المحرك: "+escapeText(engine)+"</p>"+
-"<p>"+advice[problem]+"</p>"+
-"<p><strong>تنبيه:</strong> هذه إرشادات أولية وليست تشخيصاً ميكانيكياً مؤكداً.</p>";
-}
-
-function escapeText(value){
-return value.replace(/[&<>"']/g,function(c){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-});
-}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));window.scrollTo(0,0);if(id==="vehicle")renderMaintenance();}
+function diagnose(){const key=document.getElementById("problem").value;if(!key){alert("اختر نوع العطل أولاً");return;}const a=advice[key],brand=document.getElementById("brand").value,model=document.getElementById("model").value,engine=document.getElementById("engine").value,when=document.getElementById("when").value;const r=document.getElementById("diagnosis");r.style.display="block";r.innerHTML='<span class="pill">'+esc(a.level)+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.text)+'</p><b>خطوات مقترحة:</b><ol>'+a.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p class="small">السيارة: '+esc([brand,model,engine].filter(Boolean).join(" • ")||"غير محددة")+'<br>وقت ظهور المشكلة: '+esc(when)+'</p><div class="notice">هذه إرشادات عامة وليست تشخيصاً نهائياً. عند الشك، توقف واطلب مساعدة مختص.</div>';saveHistory(a.title);}
+const emergencies={breakdown:"شغّل أضواء التحذير، أوقف السيارة بعيداً عن مسار المرور إن أمكن، ارتدِ سترة عاكسة، واطلب المساعدة. لا تقف خلف السيارة في مسار المركبات.",accident:"تأكد من سلامتك أولاً. لا تحرك المصابين إلا عند وجود خطر مباشر. اتصل بخدمات الطوارئ المحلية، وحذّر حركة المرور من مكان آمن.",fire:"أوقف المحرك، أخلِ السيارة وابتعد عنها. لا تفتح غطاء المحرك إذا كان هناك دخان أو لهب. اتصل بالحماية المدنية أو الطوارئ المحلية.",brakes:"لا تواصل القيادة. خفف السرعة بحذر واستعمل مكاناً آمناً للتوقف. اطلب سحب السيارة؛ لا تعتمد على إصلاح مؤقت.",tyre:"أمسك المقود بثبات، لا تضغط الفرامل بعنف، خفف السرعة تدريجياً وتوقف في مكان آمن بعيداً عن الطريق.",water:"لا تدخل بسيارتك في مياه الفيضانات أو المياه مجهولة العمق. إذا حاصرتك المياه، غادر إلى مكان مرتفع وآمن إذا أمكن دون المخاطرة."};
+function emergencyAdvice(){const k=document.getElementById("emType").value;if(!k){alert("اختر الحالة");return;}const r=document.getElementById("emResult");r.style.display="block";r.innerHTML='<div class="dangerbox">'+esc(emergencies[k])+'</div>';}
+function callContact(){const n=document.getElementById("contact").value.trim();if(!n){alert("أدخل رقم الهاتف أولاً");return;}location.href="tel:"+n.replace(/[^+0-9]/g,"");}
+function shareLocation(){if(!navigator.geolocation){alert("خدمة الموقع غير متاحة على هذا الجهاز.");return;}navigator.geolocation.getCurrentPosition(p=>{const u="https://www.google.com/maps?q="+p.coords.latitude+","+p.coords.longitude; if(navigator.share){navigator.share({title:"موقعي لطلب المساعدة",text:"هذا موقعي الحالي:",url:u}).catch(()=>{});}else{location.href=u;}},()=>alert("تعذر تحديد الموقع. فعّل GPS واسمح بالوصول للموقع."),{enableHighAccuracy:true,timeout:12000});}
+const lights=[["🔴","زيت المحرك","أوقف المحرك فوراً؛ قد يكون ضغط الزيت منخفضاً."],["🌡️","حرارة المحرك","توقف بأمان وأطفئ المحرك. لا تفتح غطاء التبريد وهو ساخن."],["🔴","الفرامل","تأكد من تحرير فرامل اليد؛ إذا بقي الضوء أو كانت الفرامل غير طبيعية فلا تواصل السير."],["🔋","البطارية / الشحن","قد يوجد خلل في الشحن أو الدينامو؛ توجه لمكان آمن واطلب الفحص."],["🟠","فحص المحرك","يلزم فحص إلكتروني. إذا كان الضوء يومض أو المحرك يهتز، خفف السرعة وتوقف بأمان."],["🟠","ضغط الإطارات","افحص ضغط الإطارات في مكان آمن، وتوقف إذا بدا إطار متضرراً."],["🟠","ABS","قد يعمل نظام الفرامل الأساسي مع تعطّل مانع الانغلاق؛ قد بحذر إلى ورشة إذا كانت الفرامل طبيعية، وإلا توقف."],["🟠","مانع الانزلاق","قد يكون النظام متدخلاً أو معطلاً. خفف السرعة على الطرق الزلقة."]];
+document.getElementById("lightList").innerHTML=lights.map(x=>'<div class="item"><b>'+x[0]+' '+x[1]+'</b><div class="muted">'+x[2]+'</div></div>').join("");
+function saveVehicle(){const v={brand:val("vBrand"),model:val("vModel"),year:val("vYear"),engine:val("vEngine"),plate:val("vPlate")};localStorage.setItem("najda_vehicle",JSON.stringify(v));const r=document.getElementById("vehicleSaved");r.style.display="block";r.textContent="تم حفظ بيانات السيارة على هذا الجهاز.";}
+function val(id){return document.getElementById(id).value.trim();}
+function loadVehicle(){try{const v=JSON.parse(localStorage.getItem("najda_vehicle")||"{}");["brand","model","year","engine","plate"].forEach(k=>{const el=document.getElementById("v"+k[0].toUpperCase()+k.slice(1));if(el)el.value=v[k]||"";});}catch(e){}}
+function addMaintenance(){const title=val("maintTitle");if(!title){alert("اكتب نوع الصيانة");return;}const a=JSON.parse(localStorage.getItem("najda_maintenance")||"[]");a.unshift({title,date:val("maintDate")||new Date().toISOString().slice(0,10),note:val("maintNote")});localStorage.setItem("najda_maintenance",JSON.stringify(a));document.getElementById("maintTitle").value="";document.getElementById("maintNote").value="";renderMaintenance();updateStats();}
+function renderMaintenance(){const a=JSON.parse(localStorage.getItem("najda_maintenance")||"[]"),el=document.getElementById("maintenanceList");el.innerHTML=a.length?a.map(x=>'<div class="item"><b>'+esc(x.title)+'</b><div class="small">'+esc(x.date)+'</div><div class="muted">'+esc(x.note)+'</div></div>').join(""):'<div class="empty">لا توجد عمليات صيانة مسجلة.</div>';}
+function saveHistory(t){const a=JSON.parse(localStorage.getItem("najda_history")||"[]");a.unshift({title:t,date:new Date().toLocaleDateString("ar-DZ")});localStorage.setItem("najda_history",JSON.stringify(a.slice(0,10)));updateStats();}
+function updateStats(){const a=JSON.parse(localStorage.getItem("najda_history")||"[]"),m=JSON.parse(localStorage.getItem("najda_maintenance")||"[]");document.getElementById("homeStats").textContent="عمليات التشخيص الأخيرة: "+a.length+" • سجلات الصيانة: "+m.length+(a.length?" • آخر تشخيص: "+a[0].title:"");}
+function exportData(){const data={vehicle:localStorage.getItem("najda_vehicle"),maintenance:localStorage.getItem("najda_maintenance"),history:localStorage.getItem("najda_history")};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="najda-my-data.json";a.click();URL.revokeObjectURL(url);}
+function clearData(){if(!confirm("هل تريد حذف بيانات السيارة وسجل الصيانة والتشخيص من هذا الجهاز؟"))return;["najda_vehicle","najda_maintenance","najda_history"].forEach(k=>localStorage.removeItem(k));loadVehicle();renderMaintenance();updateStats();alert("تم حذف البيانات المحلية.");}
+loadVehicle();renderMaintenance();updateStats();
 </script>
-</body>
-</html>
+</body></html>
